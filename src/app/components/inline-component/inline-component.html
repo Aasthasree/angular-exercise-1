@@ -1,1 +1,76 @@
-<p>inline-component works!</p>
+<div class="row">
+  <div class="col-12">
+    <button class="btn btn-success" (click)="addNew()">Add New</button>
+  </div>
+</div>
+<div class="row">
+  <div class="col-12">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th style="width: 10%">User Id</th>
+          <th style="width: 10%">Id</th>
+          <th style="width: 35%">Title</th>
+          <th style="width: 40%">Body</th>
+          <th style="width: 5%">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (items of posts; track $index) {
+        <tr>
+          <td style="width: 10%">
+            @if (items.isEditable) {
+            <input class="form-control" type="text" [(ngModel)]="items.id" />
+            } @else {
+            {{ items.id }}
+            }
+          </td>
+          <td style="width: 10%">
+            @if (items.isEditable) {
+            <input
+              class="form-control"
+              type="text"
+              [(ngModel)]="items.userId"
+            />
+            } @else {
+            {{ items.userId }}
+            }
+          </td>
+          <td style="width: 40%">
+            @if (items.isEditable) {
+            <input class="form-control" type="text" [(ngModel)]="items.title" />
+            } @else {
+            {{ items.title }}
+            }
+          </td>
+          <td style="width: 35%">
+            @if (items.isEditable) {
+            <textarea class="form-control" [(ngModel)]="items.body"></textarea>
+            } @else {
+            {{ items.body }}
+            }
+          </td>
+          <td style="width: 5%">
+            @if (items.isEditable) { @if (items.id === 0) {
+            <button class="btn btn-success" (click)="onSave(items)">
+              Save
+            </button>
+            } @else {
+            <button class="btn btn-warning">Update</button>
+            }
+            <button class="btn btn-secondary" (click)="onCancel(items)">
+              Cancel
+            </button>
+            } @else {
+            <button class="btn btn-primary" (click)="onEdit(items)">
+              Edit
+            </button>
+            <button class="btn btn-danger" (click)="onDelete()">Delete</button>
+            }
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
